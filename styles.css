@@ -1,0 +1,333 @@
+/* ============================================================
+   The Silent Gallery — Leila Azari / studio butterfly
+   One white room, one painting at a time.
+   ============================================================ */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-roman.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;          /* pure white. no off-white, ever. */
+  --ink: #1a1a1a;         /* not pure black, softened against the white */
+  --art-h: 66vh;          /* the work commands the room (was 40vh) */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;             /* no native scroll; movement is driven by JS */
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+/* kill scrollbars everywhere */
+::-webkit-scrollbar { width: 0; height: 0; background: transparent; }
+* { scrollbar-width: none; }
+
+body { cursor: default; }
+
+.noscript {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 0 12vw; text-align: center; font-style: italic; font-size: 18px; line-height: 1.8;
+  color: var(--ink); background: var(--bg);
+}
+
+/* ---------- The room & the track of walls ---------- */
+#stage { position: fixed; inset: 0; }
+
+#track {
+  display: flex;
+  flex-direction: row;          /* horizontal walk (desktop) */
+  height: 100vh;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.wall {
+  position: relative;
+  flex: 0 0 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- A single artwork, centered in emptiness ---------- */
+figure.artwork {
+  position: relative;
+  margin: 0;
+  display: block;
+  will-change: transform;       /* parallax target */
+}
+
+figure.artwork img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: var(--art-h);     /* tall presence for most works */
+  max-width: 86vw;              /* guard for the wide panorama */
+  opacity: 0;                   /* fades in 0 -> 100% over 1.2s on load */
+  transition: opacity 1.2s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+figure.artwork.is-loaded img { opacity: 1; }
+
+/* ---------- A pair / diptych: two works, side by side, larger ---------- */
+.wall--pair .pair-imgs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 44px);
+}
+.wall--pair figure.artwork img {
+  max-height: 74vh;            /* noticeably larger than the single works (66vh) */
+  max-width: 43vw;            /* so the two panels sit comfortably side by side */
+}
+
+/* ---------- Metadata: nothing until intent ---------- */
+.meta {
+  position: absolute;
+  top: 100%;                    /* sits just below the work, never overlapping */
+  left: 0;                      /* aligned to the work's left edge (bottom-left) */
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);   /* fades away slower — the room exhaling */
+}
+.meta.show {
+  opacity: 1;
+  transition: opacity 0.4s var(--ease);   /* appears over 400ms */
+}
+.meta .title { font-style: italic; }
+.meta .line2 { font-style: normal; opacity: 0.92; }
+
+/* ---------- Closing statement (stands where a painting would) ---------- */
+.wall--statement .statement {
+  max-width: min(46ch, 86vw);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.wall--statement.is-loaded .statement { opacity: 1; }
+.statement p {
+  margin: 0;
+  font-size: clamp(15px, 1.45vw, 19px);
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+.statement .sig {
+  display: block;
+  margin-top: 2em;
+  font-style: italic;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+.statement .contact {
+  display: block;
+  margin-top: 1.3em;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+}
+.statement .contact a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.28);
+  padding-bottom: 1px;
+  transition: border-color 0.3s var(--ease);
+}
+.statement .contact a:hover { border-color: rgba(26, 26, 26, 0.75); }
+
+/* ---------- Progress indicator: 1px line, bottom-right ---------- */
+#progress {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 16px;
+  height: 60px;
+  z-index: 40;
+}
+#progress .track-line,
+#progress .fill-line {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1px;
+}
+#progress .track-line { height: 60px; background: var(--ink); opacity: 0.22; }
+#progress .fill-line  { height: 0;    background: var(--ink); opacity: 0.9;
+  transition: height 0.85s var(--ease); }   /* fills to current position */
+
+#progress .tick {
+  position: absolute;
+  right: 0;
+  width: 7px;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease), width 0.3s var(--ease);
+}
+#progress:hover .tick { opacity: 0.45; }
+#progress:hover .tick:hover { opacity: 1; width: 12px; }
+#progress .tick.active { opacity: 0.95; width: 11px; }
+
+/* ---------- First-visit whisper ---------- */
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 7.5vh;
+  transform: translateX(-50%);
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 1s ease;
+}
+#hint.show { opacity: 0.4; }
+
+/* ---------- Grid view ---------- */
+#grid {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 50;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 9vh 6vw;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s var(--ease), visibility 0s linear 0.5s;
+}
+#grid.open { opacity: 1; visibility: visible; transition: opacity 0.5s var(--ease); }
+
+#grid .grid-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* 4 columns, generous gutters */
+  column-gap: 4vw;
+  row-gap: 6vh;
+  align-items: center;
+  justify-items: center;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+.grid-cell {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.grid-cell img {
+  max-width: 100%;
+  max-height: 30vh;
+  width: auto;
+  height: auto;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.5s var(--ease);
+}
+.grid-cell img.is-loaded { opacity: 1; }
+.grid-cell:hover img { transform: translateY(-4px); }
+
+/* the lone element that flies during the grid -> room FLIP */
+#flyer {
+  position: fixed;
+  z-index: 70;
+  margin: 0;
+  pointer-events: none;
+  transform-origin: top left;
+  will-change: transform;
+}
+
+/* ---------- Help overlay ---------- */
+#help {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease), visibility 0s linear 0.4s;
+}
+#help.open { opacity: 1; visibility: visible; transition: opacity 0.4s var(--ease); }
+.help-list {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 2.4em;
+  row-gap: 1.1em;
+  align-items: baseline;
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+.help-list dt { font-style: italic; text-align: right; margin: 0; }
+.help-list dd { margin: 0; opacity: 0.85; }
+
+/* ============================================================
+   Mobile: the walk turns vertical, everything else holds.
+   ============================================================ */
+@media (max-width: 768px) {
+  :root { --art-h: 50vh; }
+
+  #track { flex-direction: column; width: 100vw; height: auto; }
+  .wall { flex: 0 0 100svh; height: 100svh; width: 100vw; }
+
+  figure.artwork img { max-width: 88vw; }
+
+  /* a phone is too narrow for two big panels side by side — stack them */
+  .wall--pair .pair-imgs { flex-direction: column; gap: clamp(12px, 3vh, 26px); }
+  .wall--pair figure.artwork img { max-height: 36vh; max-width: 88vw; }
+
+  /* progress moves to the right edge, vertically centered */
+  #progress { top: 50%; bottom: auto; right: 14px; transform: translateY(-50%); }
+
+  #grid .grid-inner { grid-template-columns: repeat(2, 1fr); column-gap: 6vw; row-gap: 5vh; }
+  .grid-cell img { max-height: 26vh; }
+
+  .help-list { font-size: 16px; column-gap: 1.6em; }
+}
+
+/* ============================================================
+   Respect reduced motion: keep the function, drop the drama.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  figure.artwork img,
+  .wall--statement .statement { transition: opacity 0.3s ease; }
+  #progress .fill-line { transition: height 0.2s ease; }
+}

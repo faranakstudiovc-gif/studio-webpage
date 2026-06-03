@@ -1,0 +1,35 @@
+{
+  "_readme": "EDIT THIS FILE to manage the gallery. Fill in 'title', 'year', and 'dimensions' for each work — leave any of them as \"\" (empty) to hide that field. 'medium' defaults to 'acrylic on canvas'. Reorder the items in 'works' to change the order you walk through the gallery. Do NOT change 'id', 'src', 'thumb', 'w', or 'h' unless you move or rename the image files ('w'/'h' are the image's pixel size, used for layout — not the physical painting size, which goes in 'dimensions'). Put the real email/Instagram handle in 'contact' below; leave a field empty (\"\") to hide it. A pair (an entry with 'type':'pair' and an 'items' list of two images) is shown side by side as one wall.",
+  "signature": "Leila Azari — studio butterfly",
+  "contact": { "email": "hello@studiobutterfly.art", "instagram": "" },
+  "statement": "I paint the inner life — identity, the psyche, how women see and are seen. I work in acrylic because it lets me move fast and layer: I build the surface up and scrape it back, until each canvas is worked and textured, raw in some places and more held in others. My portraits keep circling the same question — what a face gives away, and what it holds onto. I stylize the features and let the eyes stay large and direct. Sometimes I load the paint on until a face nearly vanishes into abstraction; other times, as in the botanical work, I keep the lines crisp. What I am after sits in the gap between silence and speech. These are close, searching paintings. Spend time in front of one, and it tends to look back.",
+  "works": [
+    { "id": "o8",  "src": "o8/artwork-8-cleaned-2000.webp",   "thumb": "o8/artwork-8-cleaned-thumb.webp",   "w": 1564, "h": 2000, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o6",  "src": "o6/artwork-6-cleaned-2000.webp",   "thumb": "o6/artwork-6-cleaned-thumb.webp",   "w": 1457, "h": 2000, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o13", "src": "o13/artwork-13-cleaned-2000.webp", "thumb": "o13/artwork-13-cleaned-thumb.webp", "w": 1466, "h": 2000, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o7",  "src": "o7/artwork-7-cleaned-2000.webp",   "thumb": "o7/artwork-7-cleaned-thumb.webp",   "w": 1565, "h": 2000, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o14", "src": "o14/artwork-14-cleaned-2000.webp", "thumb": "o14/artwork-14-cleaned-thumb.webp", "w": 1784, "h": 1784, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o10", "src": "o10/artwork-10-cleaned-2000.webp", "thumb": "o10/artwork-10-cleaned-thumb.webp", "w": 1538, "h": 2000, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o3",  "src": "o3/artwork-3-cleaned-2000.webp",   "thumb": "o3/artwork-3-cleaned-thumb.webp",   "w": 1639, "h": 2000, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o22", "src": "o22/artwork-22-master.webp",        "thumb": "o22/artwork-22-master.webp",        "w": 768,  "h": 1024, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o16", "src": "o16/artwork-16-cleaned-2000.webp", "thumb": "o16/artwork-16-cleaned-thumb.webp", "w": 2000, "h": 1497, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o24", "src": "o24/landscape_artwork_2000.webp",  "thumb": "o24/landscape_artwork_thumb.webp",  "w": 2000, "h": 766,  "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o12", "src": "o12/artwork-12-cleaned-2000.webp", "thumb": "o12/artwork-12-cleaned-thumb.webp", "w": 1584, "h": 1984, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o17", "src": "o17/artwork-17-cleaned-2000.webp", "thumb": "o17/artwork-17-cleaned-thumb.webp", "w": 2000, "h": 1497, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o18-top", "src": "o18/artwork-18-top-cleaned-2000.webp", "thumb": "o18/artwork-18-top-cleaned-thumb.webp", "w": 1784, "h": 1784, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o18-bottom", "src": "o18/artwork-18-bottom-cleaned-2000.webp", "thumb": "o18/artwork-18-bottom-cleaned-thumb.webp", "w": 1784, "h": 1784, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o21", "src": "o21/artwork-5-master.webp",        "thumb": "o21/artwork-5-master.webp",        "w": 1254, "h": 1254, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o5",  "src": "o5/artwork-5-cleaned-2000.webp",   "thumb": "o5/artwork-5-cleaned-thumb.webp",   "w": 2000, "h": 1594, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o15", "src": "o15/artwork-15-cleaned-2000.webp", "thumb": "o15/artwork-15-cleaned-thumb.webp", "w": 2000, "h": 1497, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o23", "src": "o23/artist_artwork_2000.webp",      "thumb": "o23/artist_artwork_thumb.webp",      "w": 2000, "h": 1547, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o9",  "src": "o9/artwork-9-cleaned-2000.webp",   "thumb": "o9/artwork-9-cleaned-thumb.webp",   "w": 1520, "h": 2000, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o4",  "src": "o4/artwork4-master.webp",          "thumb": "o4/artwork4-master.webp",          "w": 1064, "h": 1478, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o1",  "src": "o1/artwork-cleaned-2000.webp",     "thumb": "o1/artwork-cleaned-thumb.webp",     "w": 1586, "h": 2000, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" },
+    { "id": "o19-o20", "type": "pair", "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "",
+      "items": [
+        { "id": "o19", "src": "o19/artwork-19-master.webp", "thumb": "o19/artwork-19-master.webp", "w": 1085, "h": 1450 },
+        { "id": "o20", "src": "o20/artwork-20-master.webp", "thumb": "o20/artwork-20-master.webp", "w": 1085, "h": 1449 }
+      ] },
+    { "id": "o25", "src": "o25/portrait_artwork_2000.webp",    "thumb": "o25/portrait_artwork_thumb.webp",    "w": 2000, "h": 1335, "title": "", "year": "", "medium": "acrylic on canvas", "dimensions": "" }
+  ]
+}

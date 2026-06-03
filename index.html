@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Leila Azari — studio butterfly</title>
+  <meta name="description" content="Leila Azari — contemporary Neo-Expressionist painter. Acrylic on canvas: portraits, botanicals, and landscapes on the inner life. studio butterfly." />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <!-- Open Graph / social (invisible to visitors) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Leila Azari — studio butterfly" />
+  <meta property="og:description" content="A silent gallery of paintings on the inner life — acrylic on canvas." />
+  <meta property="og:image" content="o6/artwork-6-cleaned-2000.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Minimal butterfly favicon (nods to studio butterfly) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%231A1A1A'%3E%3Crect x='15.4' y='8' width='1.2' height='17' rx='.6'/%3E%3Cellipse cx='10' cy='13' rx='6.5' ry='5.2'/%3E%3Cellipse cx='22' cy='13' rx='6.5' ry='5.2'/%3E%3Cellipse cx='10.5' cy='22' rx='5.2' ry='4.2'/%3E%3Cellipse cx='21.5' cy='22' rx='5.2' ry='4.2'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Self-hosted serif, no external requests -->
+  <link rel="preload" href="fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <noscript>
+    <div class="noscript">
+      This gallery needs JavaScript to walk through the room.
+      The paintings of Leila Azari — studio butterfly — are waiting.
+    </div>
+  </noscript>
+
+  <!-- The room. JS fills #track with one .wall per work, then the closing statement. -->
+  <main id="stage" aria-label="Paintings by Leila Azari">
+    <div id="track"></div>
+  </main>
+
+  <!-- The only persistent UI: a thin progress line, bottom-right. JS fills ticks. -->
+  <nav id="progress" aria-label="Position in the collection">
+    <span class="track-line"></span>
+    <span class="fill-line"></span>
+    <div class="ticks"></div>
+  </nav>
+
+  <!-- A first-visit whisper that fades and never returns. -->
+  <div id="hint" aria-hidden="true"></div>
+
+  <!-- Grid view overlay. JS fills with thumbnails. -->
+  <section id="grid" aria-label="All works, grid view" aria-hidden="true">
+    <div class="grid-inner"></div>
+  </section>
+
+  <!-- Keyboard shortcut overlay (toggled with ?). -->
+  <div id="help" role="dialog" aria-label="Keyboard shortcuts" aria-hidden="true">
+    <dl class="help-list">
+      <dt>← →</dt><dd>walk through the gallery</dd>
+      <dt>i</dt><dd>show / hide the details</dd>
+      <dt>g</dt><dd>grid view</dd>
+      <dt>esc</dt><dd>exit grid · close this</dd>
+      <dt>?</dt><dd>these shortcuts</dd>
+    </dl>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

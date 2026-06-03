@@ -1,0 +1,11 @@
+# Source/master image files — only .webp is served
+**/*.tiff
+**/*.png
+**/*.jpg
+**/*.jpeg
+
+# Local tooling
+.claude/
+pnt1.png
+/tmp/
+.DS_Store
